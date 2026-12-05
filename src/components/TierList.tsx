@@ -361,22 +361,22 @@ const TierList: React.FC = () => {
               {feedbackMessage.text}
             </p>
           )}
-          <div className="flex flex-col gap-3 pt-4 md:flex-row md:items-center">
+          <div className="flex flex-col gap-2 pt-5 md:flex-row md:items-center">
             <button
               type="button"
               onClick={handleExport}
               disabled={isExporting}
               aria-busy={isExporting}
-              className={`download-button flex min-h-16 flex-1 items-center justify-center border-2 border-blue-500 bg-transparent px-6 py-3 text-lg font-bold text-blue-400 transition-all hover:bg-blue-500/15 md:py-0 ${isExporting ? 'cursor-wait opacity-60' : ''}`}
+              className="download-button flex min-h-12 flex-1 items-center justify-center gap-2 rounded-md bg-blue-600 px-5 py-3 text-base font-bold text-white transition-colors hover:bg-blue-500 disabled:cursor-wait disabled:opacity-60"
             >
               <DownloadIcon className="h-6 w-6" />
-              <span className="ml-2 inline-block">{isExporting ? i18n.t('tierList.exportInProgress') : i18n.t('tierList.exportButton')}</span>
+              <span>{isExporting ? i18n.t('tierList.exportInProgress') : i18n.t('tierList.exportButton')}</span>
             </button>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 md:flex md:w-auto">
+            <div className="grid grid-cols-2 gap-2 md:flex md:w-auto">
               <button
                 type="button"
                 onClick={handleCopyShareUrl}
-                className="inline-flex min-h-16 min-w-0 items-center justify-center gap-2 whitespace-normal border border-white/20 px-4 py-3 text-center text-sm font-medium leading-tight text-white/80 transition-colors hover:border-white/40 hover:text-white md:px-6 md:py-0"
+                className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-md border border-white/15 px-4 py-2 text-center text-sm font-medium leading-tight text-white/80 transition-colors hover:border-white/30 hover:bg-white/5 hover:text-white"
               >
                 <Copy className="h-4 w-4" aria-hidden="true" />
                 {i18n.t('tierList.copyShareUrl')}
@@ -385,7 +385,7 @@ const TierList: React.FC = () => {
                 href={xShareUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-16 min-w-0 items-center justify-center gap-2 whitespace-normal border border-white/20 px-4 py-3 text-center text-sm font-medium leading-tight text-white/80 transition-colors hover:border-white/40 hover:text-white md:px-6 md:py-0"
+                className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-md border border-white/15 px-4 py-2 text-center text-sm font-medium leading-tight text-white/80 transition-colors hover:border-white/30 hover:bg-white/5 hover:text-white"
               >
                 <Share2 className="h-4 w-4" aria-hidden="true" />
                 {i18n.t('tierList.shareOnX')}
@@ -393,7 +393,7 @@ const TierList: React.FC = () => {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex min-h-16 min-w-0 items-center justify-center gap-2 whitespace-normal border border-white/20 px-4 py-3 text-center text-sm font-medium leading-tight text-white/80 transition-colors hover:border-white/40 hover:text-white md:px-6 md:py-0"
+                className="col-span-2 inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-md px-3 py-2 text-center text-sm leading-tight text-white/60 transition-colors hover:bg-red-500/10 hover:text-red-300"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 {i18n.t('tierList.resetButton')}

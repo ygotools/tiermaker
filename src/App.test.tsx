@@ -150,7 +150,7 @@ describe('App', () => {
 
     expect(screen.getByRole('textbox', { name: 'Filter by theme name' })).toBeInTheDocument();
     expect(screen.getByText(/\d+ themes/)).toHaveAttribute('aria-live', 'polite');
-    expect(screen.getAllByRole('button', { name: 'Add Theme' })).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Add Theme' })).toBeInTheDocument();
     expect(screen.getByText('Lunalight')).toBeInTheDocument();
     expect(screen.getByText('Maliss')).toBeInTheDocument();
     expect(screen.getByText('2024/08: Added 【Runick】 and 【Voiceless Voice】.')).toBeInTheDocument();
@@ -171,7 +171,7 @@ describe('App', () => {
     render(<App />);
 
     expect(screen.getByRole('textbox', { name: 'テーマ名で絞り込む' })).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: 'テーマを追加' })).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'テーマを追加' })).toBeInTheDocument();
     expect(screen.getByText('月光')).toBeInTheDocument();
     expect(screen.getByText('M∀LICE')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '日本語' })).toHaveAttribute('aria-pressed', 'true');
@@ -881,13 +881,11 @@ describe('App', () => {
     expect(screen.getByText(/^Showing 0 \/ \d+$/)).toBeInTheDocument();
     expect(getAvailableDeckNames(container)).toEqual([]);
 
-    const clearButton = screen
-      .getAllByRole('button', { name: 'Clear search' })
-      .find((button) => !button.hasAttribute('disabled'));
+    const clearButton = screen.getByRole('button', { name: 'Clear search' });
 
-    expect(clearButton).toBeInTheDocument();
+    expect(clearButton).toBeEnabled();
 
-    await user.click(clearButton as HTMLElement);
+    await user.click(clearButton);
 
     expect(searchInput).toHaveValue('');
     expect(screen.queryByText('No matching themes found.')).not.toBeInTheDocument();

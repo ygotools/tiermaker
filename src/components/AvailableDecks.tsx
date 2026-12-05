@@ -95,7 +95,6 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
   const themeNameInputRef = React.useRef<HTMLInputElement>(null);
   const localImageInputRef = React.useRef<HTMLInputElement>(null);
   const [inputThemeName, setInputThemeName] = React.useState('');
-  const [isSearchFocused, setIsSearchFocused] = React.useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = React.useState(false);
   const [newDeckName, setNewDeckName] = React.useState('');
   const [newDeckIcon, setNewDeckIcon] = React.useState('');
@@ -263,7 +262,6 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
     .map((deck, index) => ({ deck, index }))
     .filter(({ deck }) => matchesDeckSearch(deck, normalizedSearchTerm));
   const visibleDeckIndices = filteredDecks.map(({ index }) => index);
-  const shouldRevealSearchAction = isSearchFocused || inputThemeName.length > 0;
   const canClearSearch = inputThemeName.length > 0;
   const isThemeNameInvalid = themeNameError !== null;
   const isLocalImageInvalid = localImageError !== null;
@@ -272,16 +270,16 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
     : 'max(100%, 20rem)';
 
   return (
-    <section className="available-decks-container overflow-hidden rounded-lg border border-gray-700 bg-gray-800 shadow-[0_20px_45px_rgba(0,0,0,0.2)]">
+    <section className="available-decks-container overflow-hidden rounded-lg border border-white/10 bg-[#24262b]">
       <p id={AVAILABLE_DECK_KEYBOARD_DESCRIPTION_ID} className="sr-only">
         {i18n.t('availableDecks.keyboardDragDescription')}
       </p>
-      <div className="border-b border-gray-700 p-4">
-        <div className="flex items-center justify-between gap-3 md:items-end">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+      <div className="border-b border-white/10 p-4">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div className="flex shrink-0 items-center justify-between gap-3">
             <button
               type="button"
-              className="hidden h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium text-blue-200 transition-colors hover:bg-blue-400/10 hover:text-white md:inline-flex"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-2 text-sm font-medium text-blue-200 transition-colors hover:bg-blue-400/10 hover:text-white"
               onClick={handleOpenModal}
             >
               <PlusCircle className="h-4 w-4" aria-hidden="true" />
@@ -293,72 +291,32 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
               </span>
             </p>
           </div>
-          <div
-            className="min-w-0 flex-1 max-w-[14rem] md:grid md:max-w-sm md:items-center md:transition-[grid-template-columns] md:duration-200 md:ease-out"
-            style={{
-              gridTemplateColumns: shouldRevealSearchAction ? 'minmax(0, 1fr) 2.5rem' : 'minmax(0, 1fr) 0rem',
-            }}
-          >
-            <div className="relative min-w-0">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
-              <input
-                type="text"
-                value={inputThemeName}
-                onChange={handleInputThemeName}
-                onFocus={() => setIsSearchFocused(true)}
-                onBlur={() => setIsSearchFocused(false)}
-                aria-label={i18n.t('availableDecks.searchPlaceholder')}
-                className="w-full rounded-md border border-transparent p-2 pl-10 pr-10 text-black"
-                placeholder={i18n.t('availableDecks.searchPlaceholder')}
-              />
-              <button
-                type="button"
-                aria-label={i18n.t('availableDecks.clearSearchAriaLabel')}
-                disabled={!canClearSearch}
-                className={`absolute right-2 top-1/2 rounded-full p-1 transition-all duration-150 ease-out md:hidden ${
-                  shouldRevealSearchAction
-                    ? 'translate-y-[-50%] opacity-100'
-                    : 'translate-y-[-50%] translate-x-1 opacity-0'
-                } ${canClearSearch ? 'text-gray-500 hover:bg-gray-100 hover:text-gray-700' : 'pointer-events-none text-gray-300'}`}
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => setInputThemeName('')}
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div
-              aria-hidden={!shouldRevealSearchAction}
-              className={`hidden overflow-hidden md:flex md:items-center md:justify-end md:pl-2 md:transition-[width,opacity,padding] md:duration-150 md:ease-out ${
-                shouldRevealSearchAction ? 'md:opacity-100 md:delay-150' : 'md:opacity-0 md:delay-0'
-              }`}
+          <div className="relative w-full min-w-0 md:max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+            <input
+              type="text"
+              value={inputThemeName}
+              onChange={handleInputThemeName}
+              aria-label={i18n.t('availableDecks.searchPlaceholder')}
+              className="h-10 w-full rounded-md border border-white/15 bg-black/20 pl-10 pr-10 text-sm text-white placeholder:text-gray-400 focus:border-blue-400"
+              placeholder={i18n.t('availableDecks.searchPlaceholder')}
+            />
+            <button
+              type="button"
+              aria-label={i18n.t('availableDecks.clearSearchAriaLabel')}
+              disabled={!canClearSearch}
+              className={`absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-white/10 hover:text-white ${canClearSearch ? '' : 'pointer-events-none opacity-0'}`}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => setInputThemeName('')}
             >
-              <button
-                type="button"
-                aria-label={i18n.t('availableDecks.clearSearchAriaLabel')}
-                disabled={!canClearSearch}
-                className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
-                  canClearSearch ? 'text-gray-300 hover:bg-white/10 hover:text-white' : 'pointer-events-none text-gray-600'
-                }`}
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={() => setInputThemeName('')}
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>
 
-      <div className="overflow-x-scroll overflow-y-hidden px-4 py-6 md:p-4">
-        <div className="flex min-h-[98px] gap-4" style={{ minWidth: deckStripMinWidth }}>
-          <button
-            type="button"
-            className="inline-flex h-24 min-w-24 items-center justify-center self-stretch rounded-sm text-blue-200 transition-colors hover:bg-blue-400/10 hover:text-white md:hidden"
-            onClick={handleOpenModal}
-            aria-label={i18n.t('availableDecks.addTheme')}
-          >
-            <PlusCircle className="h-6 w-6" aria-hidden="true" />
-          </button>
+      <div className="available-decks-scroll overflow-x-auto overflow-y-hidden p-4">
+        <div className="flex min-h-[92px] gap-4" style={{ minWidth: deckStripMinWidth }}>
           <div role="list" className="flex min-w-0 flex-1 gap-4">
             {filteredDecks.map(({ deck, index }, visibleIndex) => (
               <AvailableDeckItem
@@ -382,7 +340,7 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
           )}
 
           {decks.length === 0 && (
-            <div className="flex h-24 min-w-[320px] items-center justify-center rounded-sm border border-dashed border-gray-500 px-4 text-sm text-gray-300">
+            <div className="flex h-[92px] min-w-[320px] items-center justify-center rounded-md border border-dashed border-white/20 px-4 text-sm text-gray-300">
               {i18n.t('availableDecks.emptyState')}
             </div>
           )}
@@ -404,7 +362,7 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
             aria-modal="true"
             aria-labelledby="create-theme-title"
             aria-describedby={THEME_CREATE_DESCRIPTION_ID}
-            className="w-full max-w-md rounded-md border border-gray-600 bg-gray-800 p-5 text-white shadow-xl"
+            className="w-full max-w-md rounded-lg border border-white/15 bg-[#24262b] p-5 text-white shadow-xl"
           >
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
@@ -442,7 +400,7 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
                 type="text"
                 value={newDeckName}
                 onChange={handleNewDeckNameChange}
-                className="mb-3 w-full rounded-md p-2 text-black"
+                className="mb-3 w-full rounded-md border border-white/15 bg-black/20 p-2 text-white placeholder:text-gray-400"
                 placeholder={i18n.t('availableDecks.themeNamePlaceholder')}
                 aria-invalid={isThemeNameInvalid ? 'true' : undefined}
                 aria-describedby={isThemeNameInvalid ? THEME_NAME_ERROR_ID : undefined}
@@ -458,7 +416,7 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
                   setNewDeckIcon(event.target.value);
                   setLocalImageError(null);
                 }}
-                className="mb-3 w-full rounded-md p-2 text-black"
+                className="mb-3 w-full rounded-md border border-white/15 bg-black/20 p-2 text-white placeholder:text-gray-400"
                 placeholder="https://..."
               />
 
@@ -504,7 +462,7 @@ const AvailableDecks: React.FC<AvailableDecksProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="rounded-md border border-blue-400 px-3 py-2 text-sm text-blue-200 transition-colors hover:bg-blue-400/10"
+                  className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
                 >
                   {i18n.t('availableDecks.addButton')}
                 </button>
@@ -626,10 +584,10 @@ const AvailableDeckItem: React.FC<{
       aria-describedby={AVAILABLE_DECK_KEYBOARD_DESCRIPTION_ID}
       aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp Home End"
       onKeyDown={handleKeyDown}
-      className={`relative inline-block cursor-grab overflow-hidden rounded-sm border border-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${isDragging ? 'opacity-50' : ''}`}
+      className={`relative inline-block shrink-0 cursor-grab overflow-hidden rounded-sm border border-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300 ${isDragging ? 'opacity-50' : ''}`}
     >
-      <img src={deck.image} alt={deckDisplayName} className="h-24 w-40 min-w-40 max-w-40 object-cover" />
-      <span className="absolute bottom-0 left-0 block w-full bg-[#000000cc] p-1 text-center text-sm font-bold text-white">{deckDisplayName}</span>
+      <img src={deck.image} alt={deckDisplayName} className="h-[90px] w-[160px] object-cover" />
+      <span className="deck-label">{deckDisplayName}</span>
     </div>
   );
 };

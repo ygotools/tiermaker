@@ -126,6 +126,30 @@ describe('exportAsImage image loading', () => {
     expect(MockImage.outcomes.get('/deck.png')).toEqual(['error']);
   });
 
+  it('keeps parenthesized variants readable in exported long English deck names', async () => {
+    const { exportAsImage } = await import('./exportImage');
+    const variants = ['Branded', 'Mitsurugi', 'Dark Magician'];
+
+    await exportAsImage({
+      tiers: [{
+        name: 'Tier2',
+        decks: variants.map((variant) => ({
+          id: variant,
+          name: `Light and Darkness Ritual (${variant})`,
+          image: '/deck.png',
+        })),
+      }],
+    });
+
+    for (const variant of variants) {
+      expect(mockContext.fillText).toHaveBeenCalledWith(
+        expect.stringContaining(`(${variant})`),
+        expect.any(Number),
+        expect.any(Number),
+      );
+    }
+  });
+
   it('sets anonymous crossOrigin before loading images', async () => {
     const { exportAsImage } = await import('./exportImage');
 

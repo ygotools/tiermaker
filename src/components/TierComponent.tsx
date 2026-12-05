@@ -3,6 +3,7 @@ import { useDrop } from 'react-dnd';
 import TierItem, { type TierKeyboardAction } from './TierItem';
 import { Tier, Deck, type DeckDragItem } from '../types';
 import { useI18n } from '../i18n';
+import { TIER_COLORS } from '../tierColors';
 
 type TierComponentProps = {
   tier: Tier;
@@ -19,8 +20,6 @@ type TierComponentProps = {
   moveTierDeckByKeyboard: (deck: Deck, tierIndex: number, action: TierKeyboardAction) => void;
   focusedDeckId: string | null;
 }
-
-const tierColors = ['bg-red-500', 'bg-orange-500', 'bg-green-500', 'bg-blue-500', 'bg-gray-500'];
 
 const TierComponent: React.FC<TierComponentProps> = ({
   tier,
@@ -53,15 +52,17 @@ const TierComponent: React.FC<TierComponentProps> = ({
 
   return (
     <div
-      className="tier mb-2 flex w-full flex-col md:flex-row export-md:flex-row"
+      className="tier mb-3 flex w-full flex-col gap-2 md:flex-row md:gap-3 export-md:flex-row"
       data-tier-index={tierIndex}
       ref={tierDropRef}
-      style={{ minHeight: '100px' }}
     >
-      <div className={`tier-label ${tierColors[tierIndex]} my-2 flex h-8 w-full items-center justify-center rounded-sm font-bold text-white md:m-2 md:h-12 md:w-24 md:shrink-0 export-md:h-12 export-md:w-24`}>
+      <div
+        className="tier-label flex h-8 w-full items-center justify-center rounded-md text-lg font-bold text-white md:h-auto md:min-h-[92px] md:w-24 md:shrink-0 md:self-stretch export-md:w-24"
+        style={{ backgroundColor: TIER_COLORS[tierIndex] ?? TIER_COLORS[TIER_COLORS.length - 1] }}
+      >
         {tier.name}
       </div>
-      <div role="list" className="flex w-full flex-wrap content-start gap-2 pb-2 md:px-2 md:py-2">
+      <div role="list" className="flex min-w-0 flex-1 flex-wrap content-start gap-2">
         {tier.decks.map((deck, index) => (
           <TierItem
             key={deck.id}
@@ -79,7 +80,7 @@ const TierComponent: React.FC<TierComponentProps> = ({
         ))}
         {tier.decks.length === 0 && (
           <div className="w-full">
-            <div className="empty-placeholder flex h-[calc(6rem-4px)] w-full items-center justify-center border border-dashed border-gray-300 text-gray-500">
+            <div className="empty-placeholder flex min-h-[92px] w-full items-center justify-center rounded-md border border-dashed border-white/20 px-4 text-center text-sm text-gray-400">
               {i18n.t('tier.emptyPlaceholder')}
             </div>
           </div>

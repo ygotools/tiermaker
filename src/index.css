@@ -19,35 +19,27 @@ html, body {
   box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.42);
 }
 
-@keyframes fadeIn {
-  0% {
-    opacity: 0.0;
-  }
-  100% {
-    opacity: 1.0;
-  }
+.deck-label {
+  @apply absolute inset-x-0 bottom-0 line-clamp-2 text-balance bg-black/80 px-1.5 py-0.5 text-center text-xs font-semibold leading-[14px] text-white;
 }
 
-@keyframes slideOut {
-  0% {
-    opacity: 1.0;
-    transform: translateY(0px);
-  }
-  100% {
-    opacity: 0.0;
-    transform: translateY(15px);
-  }
+.available-decks-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #737780 #24262b;
 }
 
-@keyframes slideIn {
-  0% {
-    opacity: 0.0;
-    transform: translateY(-15px);
-  }
-  100% {
-    opacity: 1.0;
-    transform: translateY(0px);
-  }
+.available-decks-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.available-decks-scroll::-webkit-scrollbar-track {
+  background: #24262b;
+}
+
+.available-decks-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid #24262b;
+  border-radius: 8px;
+  background: #737780;
 }
 
 #tier-list-container,
@@ -88,32 +80,6 @@ html, body {
   @apply pr-32;
 }
 
-.download-button:hover svg {
-  animation: slideOut 0.15s ease-out forwards, slideIn 0.15s 0.30s ease-out forwards;
-}
-
-#share-button a::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,.3) 100%);
-  transform: skewX(-25deg);
-  z-index: 20;
-}
-
-#share-button:hover a::before {
-  animation: shine 1s forwards;
-}
-
-@keyframes shine {
-  100% {
-    left: 125%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto;
@@ -128,14 +94,5 @@ html, body {
     scroll-behavior: auto !important;
     transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .download-button:hover svg,
-  #share-button:hover a::before {
-    animation: none;
-  }
-
-  #share-button a::before {
-    display: none;
   }
 }

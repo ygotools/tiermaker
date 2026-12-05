@@ -152,7 +152,7 @@ const TierItem: React.FC<TierItemProps> = ({
         {i18n.t('tier.keyboardDragDescription')}
       </span>
       <img src={deck.image} alt={deckDisplayName} className="h-[90px] w-[160px] object-cover" />
-      <span className='block text-center w-full absolute left-0 bottom-0 p-1 text-sm font-bold text-white bg-[#000000cc]'>{deckDisplayName}</span>
+      <span className="deck-label">{deckDisplayName}</span>
     </div>
   );
 };

@@ -35,7 +35,7 @@ const DragPreviewLayer: React.FC = () => {
       >
         <div className="relative overflow-hidden rounded-sm border border-blue-400/80 shadow-2xl">
           <img src={item.deck.image} alt="" className="h-[90px] w-[160px] object-cover opacity-90" />
-          <span className="absolute bottom-0 left-0 block w-full bg-[#000000cc] p-1 text-center text-sm font-bold text-white">
+          <span className="deck-label">
             {deckDisplayName}
           </span>
         </div>

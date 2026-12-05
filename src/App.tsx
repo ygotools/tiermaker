@@ -9,7 +9,7 @@ const AppContent: React.FC = () => {
   return (
     <div className="container mx-auto w-full max-w-[880px] px-4 pb-8">
       <h1
-        className="mb-2 flex items-center justify-start pt-4 text-left text-4xl font-bold md:mb-8 md:justify-center md:pt-8 md:text-center export-md:pt-8"
+        className="mb-4 flex items-center justify-start pt-4 text-left text-4xl font-bold md:mb-8 md:justify-center md:pt-8 md:text-center export-md:pt-8"
         style={{ fontFamily: 'Digital Numbers' }}
       >
         <img src="/static/logo.png" alt="Tier Maker" className="h-auto w-[112px] md:w-[225px]" />
@@ -17,7 +17,7 @@ const AppContent: React.FC = () => {
 
       <TierList />
 
-      <section className="mx-auto mt-6 w-full max-w-[816px] rounded-lg border border-white/10 bg-white/5 p-4 text-sm text-white">
+      <section className="mx-auto mt-6 w-full max-w-[816px] rounded-lg border border-white/10 p-4 text-sm text-white/75">
         <details className="group">
           <summary className="m-0 flex w-fit cursor-pointer items-center gap-2 font-semibold leading-none group-open:mb-2">
             <History className="h-4 w-4" aria-hidden="true" />
@@ -31,7 +31,16 @@ const AppContent: React.FC = () => {
         </details>
       </section>
 
-      <div className="mx-auto mt-4 flex w-full max-w-[816px] justify-end">
+      <footer className="mx-auto mt-4 flex w-full max-w-[816px] flex-wrap items-center justify-between gap-3">
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLScn8SCvjob9GXjtwctK6JDdIpdIg2pzX-pMDdNryTBQDsXfhw/viewform?usp=sf_link"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-10 items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"
+        >
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          {i18n.t('app.requestThemeLink')}
+        </a>
         <div className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/5 p-1 text-xs text-white/80">
           <button
             type="button"
@@ -50,20 +59,9 @@ const AppContent: React.FC = () => {
             English
           </button>
         </div>
-      </div>
-      <div className="mx-auto mt-2 flex w-full max-w-[816px] justify-end">
-        <a
-          href="https://docs.google.com/forms/d/e/1FAIpQLScn8SCvjob9GXjtwctK6JDdIpdIg2pzX-pMDdNryTBQDsXfhw/viewform?usp=sf_link"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 text-sm text-white/80 underline transition-colors hover:text-white"
-        >
-          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          {i18n.t('app.requestThemeLink')}
-        </a>
-      </div>
+      </footer>
 
-      <div className="mx-auto mt-6 w-full max-w-[816px] text-center text-sm text-white/80">
+      <div className="mx-auto mt-8 w-full max-w-[816px] text-center text-xs text-white/50">
         &copy; 2024&nbsp;
         <a href="https://x.com/potato4d" target="_blank" rel="noreferrer" className="underline">
           @potato4d
