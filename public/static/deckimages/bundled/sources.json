@@ -562,18 +562,18 @@
       "layout": "Diagonal split from (288, 0) to (180, 270), sources ordered left to right",
       "sources": [
         {
-          "title": "Dark Magician, the Pharaoh's Servant",
-          "author": "maskedyusei",
-          "source": "https://www.deviantart.com/maskedyusei/art/Dark-Magician%2C-the-Pharaoh%27s-Servant-1407242931",
+          "title": "Magician of Dark Chaos - Black Chaos [Artwork]",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Magician-of-Dark-Chaos---Black-Chaos-%5BArtwork%5D-1366923876",
           "sourceSize": [
-            1280,
-            1280
+            1024,
+            1024
           ],
           "crop": [
-            220,
-            160,
-            800,
-            720
+            20,
+            100,
+            640,
+            576
           ],
           "destination": [
             0,
@@ -601,18 +601,18 @@
           ]
         },
         {
-          "title": "Magician of Dark Chaos - Black Chaos [Artwork]",
-          "author": "nhociory",
-          "source": "https://www.deviantart.com/nhociory/art/Magician-of-Dark-Chaos---Black-Chaos-%5BArtwork%5D-1366923876",
+          "title": "Dark Magician, the Pharaoh's Servant",
+          "author": "maskedyusei",
+          "source": "https://www.deviantart.com/maskedyusei/art/Dark-Magician%2C-the-Pharaoh%27s-Servant-1407242931",
           "sourceSize": [
-            1024,
-            1024
+            1280,
+            1280
           ],
           "crop": [
-            20,
             100,
-            640,
-            576
+            160,
+            800,
+            720
           ],
           "destination": [
             180,
