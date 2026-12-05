@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-11-27",
+  "reviewedAt": "2026-12-05",
   "outputSize": [
     480,
     270
@@ -335,6 +335,117 @@
       ],
       "addedAt": "2026-11-26",
       "updatedAt": "2026-11-27"
+    },
+    {
+      "file": "light-dark-branded.png",
+      "layout": "Two equal portrait panels, left to right",
+      "sources": [
+        {
+          "title": "Magician of Dark Chaos - Black Chaos [Artwork]",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Magician-of-Dark-Chaos---Black-Chaos-%5BArtwork%5D-1366923876",
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "crop": [
+            80,
+            100,
+            640,
+            720
+          ]
+        },
+        {
+          "title": "Albion the Sanctifire Dragon [Artwork]",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Albion-the-Sanctifire-Dragon-%5BArtwork%5D-967711341",
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "crop": [
+            180,
+            100,
+            640,
+            720
+          ]
+        }
+      ],
+      "addedAt": "2026-12-05"
+    },
+    {
+      "file": "mitsurugi-light-dark.png",
+      "layout": "Two equal portrait panels, left to right",
+      "sources": [
+        {
+          "title": "Ame no Murakumo no Mitsurugi [Artwork]",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Ame-no-Murakumo-no-Mitsurugi-%5BArtwork%5D-1136434549",
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "crop": [
+            0,
+            20,
+            640,
+            720
+          ]
+        },
+        {
+          "title": "Magician of Dark Chaos - Black Chaos [Artwork]",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Magician-of-Dark-Chaos---Black-Chaos-%5BArtwork%5D-1366923876",
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "crop": [
+            80,
+            100,
+            640,
+            720
+          ]
+        }
+      ],
+      "addedAt": "2026-12-05"
+    },
+    {
+      "file": "dark-magician-light-dark.png",
+      "layout": "Two equal portrait panels, left to right",
+      "sources": [
+        {
+          "title": "Dark Magician, the Pharaoh's Servant",
+          "author": "maskedyusei",
+          "source": "https://www.deviantart.com/maskedyusei/art/Dark-Magician%2C-the-Pharaoh%27s-Servant-1407242931",
+          "sourceSize": [
+            1280,
+            1280
+          ],
+          "crop": [
+            240,
+            140,
+            800,
+            900
+          ]
+        },
+        {
+          "title": "Magician of Dark Chaos - Black Chaos [Artwork]",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Magician-of-Dark-Chaos---Black-Chaos-%5BArtwork%5D-1366923876",
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "crop": [
+            80,
+            100,
+            640,
+            720
+          ]
+        }
+      ],
+      "addedAt": "2026-12-05"
     }
   ]
 }
