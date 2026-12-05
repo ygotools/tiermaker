@@ -17,11 +17,12 @@ Live site: [https://tier.ygotools.com](https://tier.ygotools.com)
 On initial load, tier and deck data defined in `src/masterdata.ts` is used.  
 The default dataset includes 16 sample decks placed in tiers and 63 decks in the bottom list.
 The November 26, 2026 update adds Sacred Beasts, S-Force, Synchron (Stardust), and Odd-Eyes from [The Realm of Trinity](https://game8.jp/yugioh-masterduel/844022).
-The December 5, 2026 update places Sacred Beasts and Yummy in Tier1 and adds Light and Darkness Branded, Mitsurugi Light and Darkness, and Dark Magician Light and Darkness to Tier2, as requested by the project owner.
-Dracotail and Branded remain in Tier1; Artmage and Sky Striker remain in Tier2.
+The December 5, 2026 update places Sacred Beasts and Yummy in Tier1, adds Light and Darkness Ritual (Branded), Light and Darkness Ritual (Mitsurugi), and Light and Darkness Ritual (Dark Magician) to Tier2, and moves Dracotail to Tier2, as requested by the project owner.
+Branded remains in Tier1; Artmage and Sky Striker remain in Tier2.
 Elfnote is in Tier4; Kewl Tune, VSK9, Maliss, and Fairy Tail are unranked candidates.
 The base rankings came from [Game8's November 25 tier list](https://game8.jp/yugioh-masterduel/423817), with these placements updated by the project owner.
 New themes are also added to the candidates when an existing saved session is restored, preserving the user's tier placements.
+Built-in theme names, search readings, and artwork are refreshed from the current catalog when restoring a saved session.
 
 ## Tech Stack
 

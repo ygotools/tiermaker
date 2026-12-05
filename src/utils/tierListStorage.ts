@@ -285,8 +285,10 @@ const mergeDeckWithDefault = (deck: Deck, deckDefaultsById: Map<string, Deck>): 
 
   return {
     ...deck,
+    name: defaultDeck.name,
+    kana: defaultDeck.kana ?? deck.kana,
     image: defaultDeck.image,
-    nameEn: deck.nameEn ?? defaultDeck.nameEn,
+    nameEn: defaultDeck.nameEn ?? deck.nameEn,
   };
 };
 

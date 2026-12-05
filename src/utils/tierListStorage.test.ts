@@ -575,13 +575,13 @@ describe('tierListStorage', () => {
     expect(loadTierListSnapshot()).toEqual(restored);
   });
 
-  it('refreshes known artwork and hydrates missing English names while preserving custom images', () => {
+  it('refreshes known names, search readings, and artwork while preserving custom themes', () => {
     const snapshot = {
       tiers: [
-        { name: 'Tier1', decks: [{ id: 'blue-eyes', name: '青眼', image: '/blue-eyes.png' }] },
+        { name: 'Tier1', decks: [{ id: 'blue-eyes', name: 'Old Blue-Eyes', kana: 'おーるど', image: '/blue-eyes.png' }] },
       ],
       availableDecks: [
-        { id: 'ryzeal', name: 'ライゼオル', image: '/ryzeal.png' },
+        { id: 'ryzeal', name: 'Old Ryzeal', nameEn: 'Old Ryzeal', kana: 'おーるど', image: '/ryzeal.png' },
         { id: 'custom-art', name: 'Custom Art', image: 'https://example.com/custom.png' },
       ],
     };
@@ -590,8 +590,12 @@ describe('tierListStorage', () => {
 
     const restored = loadTierListSnapshot();
 
+    expect(restored.tiers[0].decks[0].name).toBe('青眼');
+    expect(restored.tiers[0].decks[0].kana).toBe('ぶるーあいず');
     expect(restored.tiers[0].decks[0].nameEn).toBe('Blue-Eyes');
     expect(restored.tiers[0].decks[0].image).toBe('/static/deckimages/blue-eyes.png');
+    expect(restored.availableDecks[0].name).toBe('ライゼオル');
+    expect(restored.availableDecks[0].kana).toBe('らいぜおる');
     expect(restored.availableDecks[0].nameEn).toBe('Ryzeal');
     expect(restored.availableDecks[0].image).toBe('/static/deckimages/ryzeal.png');
     expect(restored.availableDecks[1]).toEqual(snapshot.availableDecks[1]);

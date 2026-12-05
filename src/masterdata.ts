@@ -77,9 +77,9 @@ const ENGLISH_DECK_NAMES: Record<string, string> = {
   's-force': 'S-Force',
   synchron: 'Synchron',
   'odd-eyes': 'Odd-Eyes',
-  'light-dark-branded': 'Light and Darkness Branded',
-  'mitsurugi-light-dark': 'Mitsurugi Light and Darkness',
-  'dark-magician-light-dark': 'Dark Magician Light and Darkness',
+  'light-dark-branded': 'Light and Darkness Ritual (Branded)',
+  'mitsurugi-light-dark': 'Light and Darkness Ritual (Mitsurugi)',
+  'dark-magician-light-dark': 'Light and Darkness Ritual (Dark Magician)',
 };
 
 const withEnglishName = (deck: Deck): Deck => ({
@@ -96,16 +96,16 @@ export const SAMPLE_DATA: Tier[] = [
     decks: [
       { id: 'sacred-beasts', name: '三幻魔', kana: 'さんげんま', image: '/static/deckimages/bundled/sacred-beasts.png' },
       { id: 'yummy', name: 'ヤミー', kana: 'やみー', image: '/static/deckimages/yummy.png' },
-      { id: 'dracotail', name: 'ドラゴンテイル', kana: 'どらごんている', image: '/static/deckimages/dracotail.png' },
       { id: 'branded', name: '烙印', kana: 'らくいん', image: '/static/deckimages/branded.png' },
     ],
   },
   {
     name: 'Tier2',
     decks: [
-      { id: 'light-dark-branded', name: '光闇烙印', kana: 'ひかりやみらくいん こうあんらくいん', image: '/static/deckimages/bundled/light-dark-branded.png' },
-      { id: 'mitsurugi-light-dark', name: '巳剣光闇', kana: 'みつるぎひかりやみ みつるぎこうあん', image: '/static/deckimages/bundled/mitsurugi-light-dark.png' },
-      { id: 'dark-magician-light-dark', name: 'ブラマジ光闇', kana: 'ぶらまじひかりやみ ぶらまじこうあん', image: '/static/deckimages/bundled/dark-magician-light-dark.png' },
+      { id: 'light-dark-branded', name: '光と闇の儀式(烙印)', kana: 'ひかりとやみのぎしきらくいん ひかりやみらくいん こうあんらくいん', image: '/static/deckimages/bundled/light-dark-branded.png' },
+      { id: 'mitsurugi-light-dark', name: '光と闇の儀式(巳剣)', kana: 'ひかりとやみのぎしきみつるぎ みつるぎひかりやみ みつるぎこうあん', image: '/static/deckimages/bundled/mitsurugi-light-dark.png' },
+      { id: 'dark-magician-light-dark', name: '光と闇の儀式(ブラマジ)', kana: 'ひかりとやみのぎしきぶらまじ ぶらまじひかりやみ ぶらまじこうあん', image: '/static/deckimages/bundled/dark-magician-light-dark.png' },
+      { id: 'dracotail', name: 'ドラゴンテイル', kana: 'どらごんている', image: '/static/deckimages/dracotail.png' },
       { id: 'artmage', name: 'アルトメギア', kana: 'あるとめぎあ', image: '/static/deckimages/bundled/artmage.png' },
       { id: 'skystriker', name: '閃刀姫', kana: 'せんとうき', image: '/static/deckimages/skystriker.png' },
     ],
