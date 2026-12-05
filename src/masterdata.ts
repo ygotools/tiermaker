@@ -102,9 +102,9 @@ export const SAMPLE_DATA: Tier[] = [
   {
     name: 'Tier2',
     decks: [
-      { id: 'light-dark-branded', name: '光と闇の儀式(烙印)', kana: 'ひかりとやみのぎしきらくいん ひかりやみらくいん こうあんらくいん', image: '/static/deckimages/bundled/light-dark-branded.png' },
-      { id: 'mitsurugi-light-dark', name: '光と闇の儀式(巳剣)', kana: 'ひかりとやみのぎしきみつるぎ みつるぎひかりやみ みつるぎこうあん', image: '/static/deckimages/bundled/mitsurugi-light-dark.png' },
-      { id: 'dark-magician-light-dark', name: '光と闇の儀式(ブラマジ)', kana: 'ひかりとやみのぎしきぶらまじ ぶらまじひかりやみ ぶらまじこうあん', image: '/static/deckimages/bundled/dark-magician-light-dark.png' },
+      { id: 'light-dark-branded', name: '光と闇の儀式(烙印)', kana: 'ひかりとやみのぎしきらくいん ひかりやみらくいん こうあんらくいん', image: '/static/deckimages/bundled/light-dark-branded.png?v=diagonal-20261205' },
+      { id: 'mitsurugi-light-dark', name: '光と闇の儀式(巳剣)', kana: 'ひかりとやみのぎしきみつるぎ みつるぎひかりやみ みつるぎこうあん', image: '/static/deckimages/bundled/mitsurugi-light-dark.png?v=diagonal-20261205' },
+      { id: 'dark-magician-light-dark', name: '光と闇の儀式(ブラマジ)', kana: 'ひかりとやみのぎしきぶらまじ ぶらまじひかりやみ ぶらまじこうあん', image: '/static/deckimages/bundled/dark-magician-light-dark.png?v=diagonal-20261205' },
       { id: 'dracotail', name: 'ドラゴンテイル', kana: 'どらごんている', image: '/static/deckimages/dracotail.png' },
       { id: 'artmage', name: 'アルトメギア', kana: 'あるとめぎあ', image: '/static/deckimages/bundled/artmage.png' },
       { id: 'skystriker', name: '閃刀姫', kana: 'せんとうき', image: '/static/deckimages/skystriker.png' },
@@ -140,7 +140,7 @@ export const INITIAL_AVAILABLE_DECKS: Deck[] = [
   { id: 's-force', name: 'S-Force', kana: 'せきゅりてぃふぉーす えすふぉーす', image: '/static/deckimages/bundled/s-force.png' },
   { id: 'synchron', name: 'シンクロン', kana: 'しんくろん すたーだすと', image: '/static/deckimages/bundled/synchron.png?v=junk-speeder' },
   { id: 'odd-eyes', name: 'オッドアイズ', kana: 'おっどあいず', image: '/static/deckimages/bundled/odd-eyes.png' },
-  { id: 'elfnote-kewl-tune', name: 'エルフーン', kana: 'えるふーん えるふぇんのーつきらーちゅーん', image: '/static/deckimages/bundled/elfnote-kewl-tune.png' },
+  { id: 'elfnote-kewl-tune', name: 'エルフーン', kana: 'えるふーん えるふぇんのーつきらーちゅーん', image: '/static/deckimages/bundled/elfnote-kewl-tune.png?v=diagonal-20261205' },
   { id: 'power-patron', name: '獄神', kana: 'ごくしん', image: '/static/deckimages/bundled/power-patron.png' },
   { id: 'doomz', name: 'ドゥームズ', kana: 'どぅーむず', image: '/static/deckimages/bundled/doomz.png' },
   { id: 'radiant-typhoon', name: '絢嵐', kana: 'けんらん', image: '/static/deckimages/bundled/radiant-typhoon.png' },

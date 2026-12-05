@@ -233,8 +233,47 @@
     },
     {
       "file": "elfnote-kewl-tune.png",
-      "layout": "Two equal portrait panels",
+      "layout": "Diagonal split from (288, 0) to (180, 270), sources ordered left to right",
       "sources": [
+        {
+          "title": "Kewl Tune Remix [Artwork]",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Kewl-Tune-Remix-%5BArtwork%5D-1237398616",
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "crop": [
+            100,
+            80,
+            800,
+            720
+          ],
+          "destination": [
+            0,
+            0,
+            300,
+            270
+          ],
+          "clipPolygon": [
+            [
+              0,
+              0
+            ],
+            [
+              288,
+              0
+            ],
+            [
+              180,
+              270
+            ],
+            [
+              0,
+              270
+            ]
+          ]
+        },
         {
           "title": "Elfnote Lucina (OCG) [Artwork]",
           "author": "nhociory",
@@ -244,28 +283,38 @@
             1024
           ],
           "crop": [
-            220,
-            60,
+            160,
+            0,
             640,
-            720
-          ]
-        },
-        {
-          "title": "Kewl Tune Clip [Artwork]",
-          "author": "nhociory",
-          "source": "https://www.deviantart.com/nhociory/art/Kewl-Tune-Clip-%5BArtwork%5D-1243521392",
-          "sourceSize": [
-            1024,
-            1024
+            576
           ],
-          "crop": [
-            200,
-            60,
-            640,
-            720
+          "destination": [
+            180,
+            0,
+            300,
+            270
+          ],
+          "clipPolygon": [
+            [
+              288,
+              0
+            ],
+            [
+              480,
+              0
+            ],
+            [
+              480,
+              270
+            ],
+            [
+              180,
+              270
+            ]
           ]
         }
-      ]
+      ],
+      "updatedAt": "2026-12-05"
     },
     {
       "file": "odd-eyes.png",
@@ -338,7 +387,93 @@
     },
     {
       "file": "light-dark-branded.png",
-      "layout": "Two equal portrait panels, left to right",
+      "layout": "Diagonal split from (288, 0) to (180, 270), sources ordered left to right",
+      "sources": [
+        {
+          "title": "Fallen of the White Dragon [Artwork]",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Fallen-of-the-White-Dragon-%5BArtwork%5D-1357016874",
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "crop": [
+            0,
+            0,
+            800,
+            720
+          ],
+          "destination": [
+            0,
+            0,
+            300,
+            270
+          ],
+          "clipPolygon": [
+            [
+              0,
+              0
+            ],
+            [
+              288,
+              0
+            ],
+            [
+              180,
+              270
+            ],
+            [
+              0,
+              270
+            ]
+          ]
+        },
+        {
+          "title": "Black Luster Soldier - Soldier of Light and Darkne",
+          "author": "nhociory",
+          "source": "https://www.deviantart.com/nhociory/art/Black-Luster-Soldier---Soldier-of-Light-and-Darkne-1366923970",
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "crop": [
+            0,
+            80,
+            800,
+            720
+          ],
+          "destination": [
+            180,
+            0,
+            300,
+            270
+          ],
+          "clipPolygon": [
+            [
+              288,
+              0
+            ],
+            [
+              480,
+              0
+            ],
+            [
+              480,
+              270
+            ],
+            [
+              180,
+              270
+            ]
+          ]
+        }
+      ],
+      "addedAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "file": "mitsurugi-light-dark.png",
+      "layout": "Diagonal split from (288, 0) to (180, 270), sources ordered left to right",
       "sources": [
         {
           "title": "Magician of Dark Chaos - Black Chaos [Artwork]",
@@ -349,34 +484,36 @@
             1024
           ],
           "crop": [
-            80,
+            20,
             100,
             640,
-            720
+            576
+          ],
+          "destination": [
+            0,
+            0,
+            300,
+            270
+          ],
+          "clipPolygon": [
+            [
+              0,
+              0
+            ],
+            [
+              288,
+              0
+            ],
+            [
+              180,
+              270
+            ],
+            [
+              0,
+              270
+            ]
           ]
         },
-        {
-          "title": "Albion the Sanctifire Dragon [Artwork]",
-          "author": "nhociory",
-          "source": "https://www.deviantart.com/nhociory/art/Albion-the-Sanctifire-Dragon-%5BArtwork%5D-967711341",
-          "sourceSize": [
-            1024,
-            1024
-          ],
-          "crop": [
-            180,
-            100,
-            640,
-            720
-          ]
-        }
-      ],
-      "addedAt": "2026-12-05"
-    },
-    {
-      "file": "mitsurugi-light-dark.png",
-      "layout": "Two equal portrait panels, left to right",
-      "sources": [
         {
           "title": "Ame no Murakumo no Mitsurugi [Artwork]",
           "author": "nhociory",
@@ -386,33 +523,43 @@
             1024
           ],
           "crop": [
-            0,
-            20,
+            384,
+            448,
             640,
-            720
-          ]
-        },
-        {
-          "title": "Magician of Dark Chaos - Black Chaos [Artwork]",
-          "author": "nhociory",
-          "source": "https://www.deviantart.com/nhociory/art/Magician-of-Dark-Chaos---Black-Chaos-%5BArtwork%5D-1366923876",
-          "sourceSize": [
-            1024,
-            1024
+            576
           ],
-          "crop": [
-            80,
-            100,
-            640,
-            720
+          "destination": [
+            180,
+            0,
+            300,
+            270
+          ],
+          "clipPolygon": [
+            [
+              288,
+              0
+            ],
+            [
+              480,
+              0
+            ],
+            [
+              480,
+              270
+            ],
+            [
+              180,
+              270
+            ]
           ]
         }
       ],
-      "addedAt": "2026-12-05"
+      "addedAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
     },
     {
       "file": "dark-magician-light-dark.png",
-      "layout": "Two equal portrait panels, left to right",
+      "layout": "Diagonal split from (288, 0) to (180, 270), sources ordered left to right",
       "sources": [
         {
           "title": "Dark Magician, the Pharaoh's Servant",
@@ -423,10 +570,34 @@
             1280
           ],
           "crop": [
-            240,
-            140,
+            220,
+            160,
             800,
-            900
+            720
+          ],
+          "destination": [
+            0,
+            0,
+            300,
+            270
+          ],
+          "clipPolygon": [
+            [
+              0,
+              0
+            ],
+            [
+              288,
+              0
+            ],
+            [
+              180,
+              270
+            ],
+            [
+              0,
+              270
+            ]
           ]
         },
         {
@@ -438,14 +609,40 @@
             1024
           ],
           "crop": [
-            80,
+            20,
             100,
             640,
-            720
+            576
+          ],
+          "destination": [
+            180,
+            0,
+            300,
+            270
+          ],
+          "clipPolygon": [
+            [
+              288,
+              0
+            ],
+            [
+              480,
+              0
+            ],
+            [
+              480,
+              270
+            ],
+            [
+              180,
+              270
+            ]
           ]
         }
       ],
-      "addedAt": "2026-12-05"
+      "addedAt": "2026-12-05",
+      "updatedAt": "2026-12-05"
     }
-  ]
+  ],
+  "compositionUnits": "Output pixels: destination rectangle and clip polygon coordinates"
 }
